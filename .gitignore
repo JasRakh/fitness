@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 fitness.db
 .DS_Store
+
+.claude/skills/design-taste-frontend/
