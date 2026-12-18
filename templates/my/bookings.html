@@ -14,9 +14,9 @@
         <tbody>
             {% for b in upcoming %}
             <tr>
-                <td>{{ b.datetime|dmyhm }}</td>
+                <td class="text-nowrap">{{ b.datetime|dmyhm }}</td>
                 <td>{{ b.title }}</td>
-                <td>{{ b.hall }}</td>
+                <td class="text-nowrap">{{ b.hall }}</td>
                 <td>{{ b.trainer }}</td>
                 <td>{{ booking_badge(b.status) }}</td>
                 <td class="text-end">
@@ -43,9 +43,9 @@
         <tbody>
             {% for b in past %}
             <tr>
-                <td>{{ b.datetime|dmyhm }}</td>
+                <td class="text-nowrap">{{ b.datetime|dmyhm }}</td>
                 <td>{{ b.title }}</td>
-                <td>{{ b.hall }}</td>
+                <td class="text-nowrap">{{ b.hall }}</td>
                 <td>{{ b.trainer }}</td>
                 <td>{{ booking_badge(b.status) }}</td>
             </tr>

@@ -205,65 +205,6 @@
     }
 }
 
-.schedule {
-    display: grid;
-    gap: 2rem;
-}
-
-.schedule-date {
-    font-family: var(--font-head);
-    font-weight: 500;
-    font-size: 1.4rem;
-    color: var(--orange);
-    margin: 0 0 0.5rem;
-}
-
-.schedule-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--border);
-}
-
-.schedule-row {
-    display: grid;
-    grid-template-columns: 5rem 1fr auto;
-    gap: 1rem;
-    align-items: center;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.schedule-time {
-    font-family: var(--font-head);
-    font-size: 1.75rem;
-    font-weight: 500;
-}
-
-.schedule-what {
-    display: flex;
-    flex-direction: column;
-}
-
-.schedule-title {
-    font-weight: 600;
-    font-size: 1.1rem;
-}
-
-.schedule-meta {
-    color: var(--muted);
-}
-
-.schedule-places {
-    color: var(--green);
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.schedule-places.is-full {
-    color: var(--muted);
-}
-
 .trainers {
     list-style: none;
     margin: 0;
@@ -433,6 +374,9 @@
 .site-footer a {
     color: var(--muted);
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .site-footer a:hover {
@@ -452,16 +396,14 @@
         padding-left: 0.5rem;
     }
 
-    .schedule-row {
-        grid-template-columns: 4rem 1fr;
-    }
-
-    .schedule-places {
-        grid-column: 2;
-    }
 }
 
 .anim [data-reveal],
 .anim [data-hero] {
     opacity: 0;
+}
+
+.cta-band .btn-dark-energy {
+    white-space: nowrap;
+    flex: none;
 }

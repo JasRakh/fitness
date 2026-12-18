@@ -2,69 +2,63 @@
 {% from "_macros.html" import booking_badge %}
 {% block title %}Расписание{% endblock %}
 {% block my_content %}
-<h1 class="page-title mb-3">Расписание</h1>
+<h1 class="page-title mb-4">Расписание</h1>
 
 {% if no_active_membership %}
-<div class="alert alert-warning">
+<div class="alert alert-warning" role="status">
     У вас нет активного абонемента, запись недоступна. Обратитесь к администратору клуба.
     <a class="alert-link" href="{{ url_for('my.membership') }}">Мой абонемент</a>
 </div>
 {% endif %}
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center gap-2 mb-2">
     {% if can_go_back %}
     <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('my.schedule', start=prev_start) }}">← Неделя назад</a>
     {% else %}
     <span></span>
     {% endif %}
-    <strong>{{ week_start.strftime('%d.%m.%Y') }} — {{ week_end.strftime('%d.%m.%Y') }}</strong>
+    <strong class="text-center">{{ week_start.strftime('%d.%m.%Y') }} — {{ week_end.strftime('%d.%m.%Y') }}</strong>
     <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('my.schedule', start=next_start) }}">Неделя вперёд →</a>
 </div>
 
 {% for day in days %}
-<h2 class="day-heading">{{ day.label }}, {{ day.date.strftime('%d.%m') }}</h2>
 {% if day.entries %}
-<div class="table-responsive">
-    <table class="table table-sm align-middle">
-        <tbody>
-            {% for item in day.entries %}
-            {% set c = item.row %}
-            <tr>
-                <td style="width: 70px;">{{ c.datetime[11:] }}</td>
-                <td>{{ c.title }}</td>
-                <td>{{ c.hall }}</td>
-                <td>{{ c.trainer }}</td>
-                <td>{{ c.capacity - c.booked }} из {{ c.capacity }} мест</td>
-                <td class="text-end">
-                    {% if item.state == 'open' %}
-                    <form method="post" action="{{ url_for('my.book', class_id=c.id) }}">
-                        <button class="btn btn-primary btn-sm" type="submit">Записаться</button>
-                    </form>
-                    {% elif item.state == 'mine' %}
-                    <div class="d-flex justify-content-end align-items-center gap-2">
-                        {{ booking_badge(c.my_status) }}
-                        {% if c.my_status == 'booked' %}
-                        <form method="post" action="{{ url_for('my.cancel', booking_id=c.my_booking_id) }}">
-                            <input type="hidden" name="next" value="schedule">
-                            <button class="btn btn-outline-danger btn-sm" type="submit">Отменить</button>
-                        </form>
-                        {% endif %}
-                    </div>
-                    {% elif item.state == 'full' %}
-                    <span class="text-muted">Мест нет</span>
-                    {% elif item.state == 'past' %}
-                    <span class="text-muted">Прошло</span>
-                    {% else %}
-                    <button class="btn btn-primary btn-sm" type="button" disabled title="Нужен активный абонемент">Записаться</button>
-                    {% endif %}
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
+<h2 class="day-heading">{{ day.label }}, {{ day.date.strftime('%d.%m') }}</h2>
+<ul class="schedule-list">
+    {% for item in day.entries %}
+    {% set c = item.row %}
+    <li class="schedule-row">
+        <span class="schedule-time">{{ c.datetime[11:] }}</span>
+        <span class="schedule-what">
+            <span class="schedule-title">{{ c.title }}</span>
+            <span class="schedule-meta">{{ c.hall }}, {{ c.trainer }}. Свободно {{ c.capacity - c.booked }} из {{ c.capacity }}</span>
+        </span>
+        <span class="schedule-action">
+            {% if item.state == 'open' %}
+            <form method="post" action="{{ url_for('my.book', class_id=c.id) }}">
+                <button class="btn btn-primary" type="submit">Записаться</button>
+            </form>
+            {% elif item.state == 'mine' %}
+            {{ booking_badge(c.my_status) }}
+            {% if c.my_status == 'booked' %}
+            <form method="post" action="{{ url_for('my.cancel', booking_id=c.my_booking_id) }}">
+                <input type="hidden" name="next" value="schedule">
+                <button class="btn btn-outline-danger btn-sm" type="submit">Отменить</button>
+            </form>
+            {% endif %}
+            {% elif item.state == 'full' %}
+            <span class="text-muted">Мест нет</span>
+            {% elif item.state == 'past' %}
+            <span class="text-muted">Прошло</span>
+            {% else %}
+            <button class="btn btn-primary" type="button" disabled title="Нужен активный абонемент">Записаться</button>
+            {% endif %}
+        </span>
+    </li>
+    {% endfor %}
+</ul>
 {% else %}
-<p class="text-muted small mb-0">Занятий нет.</p>
+<p class="day-empty"><span class="day-empty-name">{{ day.label }}, {{ day.date.strftime('%d.%m') }}</span> Занятий нет</p>
 {% endif %}
 {% endfor %}
 {% endblock %}

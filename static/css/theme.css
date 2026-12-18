@@ -198,7 +198,7 @@ h1, h2, h3, .h1, .h2, .h3 {
 }
 
 .btn-sm {
-    min-height: 36px;
+    min-height: 40px;
 }
 
 .form-control,
@@ -349,6 +349,7 @@ h1, h2, h3, .h1, .h2, .h3 {
 
 .auth {
     min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
     grid-template-columns: 1fr;
 }
@@ -517,4 +518,138 @@ h1, h2, h3, .h1, .h2, .h3 {
     .app-nav .navbar-brand {
         margin-right: auto;
     }
+}
+
+.schedule {
+    display: grid;
+    gap: 2rem;
+}
+
+.schedule-date {
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 1.4rem;
+    color: var(--orange);
+    margin: 0 0 0.5rem;
+}
+
+.schedule-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+}
+
+.schedule-row {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.schedule-time {
+    font-family: var(--font-head);
+    font-size: 1.75rem;
+    font-weight: 500;
+}
+
+.schedule-what {
+    display: flex;
+    flex-direction: column;
+}
+
+.schedule-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.schedule-meta {
+    color: var(--muted);
+}
+
+.schedule-places {
+    color: var(--green);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.schedule-places.is-full {
+    color: var(--muted);
+}
+
+.schedule-action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-height: 44px;
+}
+
+.schedule-action form {
+    margin: 0;
+}
+
+@media (max-width: 575.98px) {
+    .schedule-row {
+        grid-template-columns: 4rem 1fr;
+    }
+
+    .schedule-places,
+    .schedule-action {
+        grid-column: 2;
+        justify-content: flex-start;
+    }
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.stat-value {
+    display: block;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+}
+
+.stat-label {
+    color: var(--muted);
+}
+
+html {
+    scroll-padding-top: 72px;
+}
+
+a,
+button,
+summary,
+input,
+select,
+label {
+    touch-action: manipulation;
+}
+
+.navbar-toggler {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+.stat-value-sm {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    padding-top: 0.35rem;
 }

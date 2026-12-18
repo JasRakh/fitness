@@ -8,7 +8,8 @@
 </div>
 <form class="row g-2 mb-3" method="get">
     <div class="col-12 col-md-6">
-        <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Поиск по ФИО или телефону">
+        <label class="visually-hidden" for="q">Поиск по ФИО или телефону</label>
+        <input class="form-control" id="q" type="search" name="q" value="{{ q }}" placeholder="ФИО или телефон">
     </div>
     <div class="col-auto d-flex align-items-center">
         <div class="form-check">

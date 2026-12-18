@@ -59,9 +59,9 @@
         <tbody>
             {% for h in history %}
             <tr>
-                <td>{{ h.datetime|dmyhm }}</td>
+                <td class="text-nowrap">{{ h.datetime|dmyhm }}</td>
                 <td><a href="{{ url_for('admin.class_journal', class_id=h.class_id) }}">{{ h.title }}</a></td>
-                <td>{{ h.hall }}</td>
+                <td class="text-nowrap">{{ h.hall }}</td>
                 <td>{{ h.trainer }}</td>
                 <td>{{ booking_badge(h.status) }}</td>
             </tr>

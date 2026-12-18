@@ -24,10 +24,10 @@
             {% for b in bookings %}
             <tr>
                 <td><a href="{{ url_for('admin.client_detail', client_id=b.user_id) }}">{{ b.full_name }}</a></td>
-                <td>{{ b.phone }}</td>
+                <td class="text-nowrap">{{ b.phone }}</td>
                 <td>{{ booking_badge(b.status) }}</td>
                 <td>
-                    <form class="d-flex flex-wrap gap-1" method="post" action="{{ url_for('admin.booking_status', booking_id=b.id) }}">
+                    <form class="d-flex flex-wrap gap-2" method="post" action="{{ url_for('admin.booking_status', booking_id=b.id) }}">
                         {% if b.status != 'attended' %}<button class="btn btn-sm btn-success" name="status" value="attended" type="submit">Пришёл</button>{% endif %}
                         {% if b.status != 'no_show' %}<button class="btn btn-sm btn-warning" name="status" value="no_show" type="submit">Не пришёл</button>{% endif %}
                         {% if b.status != 'cancelled' %}<button class="btn btn-sm btn-outline-danger" name="status" value="cancelled" type="submit">Отменить запись</button>{% endif %}
