@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<main class="error-page">
+    <a class="brand" href="{{ url_for('landing') }}">Энергия</a>
+    <div class="error-body">
+        <p class="error-code" aria-hidden="true">{{ code }}</p>
+        <h1 class="page-title">{{ title }}</h1>
+        <p class="error-text">{{ text }}</p>
+        <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-primary" href="{{ url_for('landing') }}">На главную</a>
+            {% if cabinet_url %}<a class="btn btn-outline-secondary" href="{{ cabinet_url }}">В кабинет</a>{% endif %}
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -3,13 +3,18 @@
 {% block admin_content %}
 <p class="mb-2"><a class="back-link" href="{{ url_for('admin.class_journal', class_id=item.id) }}">← Журнал занятия</a></p>
 <h1 class="page-title mb-4">Правка занятия</h1>
-<form method="post" novalidate>
+<form class="panel" method="post" novalidate>
     {% include "admin/_class_fields.html" %}
-    <button class="btn btn-primary mt-3" type="submit">Сохранить</button>
-    <a class="btn btn-link mt-3" href="{{ url_for('admin.classes') }}">Отмена</a>
+    <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.classes') }}">Отмена</a>
+    </div>
 </form>
-<hr class="my-4">
-<form method="post" action="{{ url_for('admin.class_delete', class_id=item.id) }}" onsubmit="return confirm('Удалить занятие вместе с записями?');">
-    <button class="btn btn-outline-danger" type="submit">Удалить занятие</button>
-</form>
+<section class="panel danger-zone mt-4" aria-labelledby="danger-title">
+    <h2 class="section-heading" id="danger-title">Удаление занятия</h2>
+    <p class="text-muted">Занятие удалится вместе с записями. Списанные занятия вернутся клиентам.</p>
+    <form method="post" action="{{ url_for('admin.class_delete', class_id=item.id) }}" onsubmit="return confirm('Удалить занятие вместе с записями?');">
+        <button class="btn btn-outline-danger" type="submit">Удалить занятие</button>
+    </form>
+</section>
 {% endblock %}

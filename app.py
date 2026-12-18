@@ -265,5 +265,24 @@ def logout():
     return redirect(url_for("landing"))
 
 
+ERROR_PAGES = {
+    400: ("Некорректный запрос", "Проверьте данные и повторите попытку."),
+    403: ("Доступ закрыт", "У вас нет прав открыть эту страницу."),
+    404: ("Страница не найдена", "Такой страницы нет. Возможно, ссылка устарела или в адресе опечатка."),
+    405: ("Действие не поддерживается", "Откройте страницу заново и повторите действие."),
+    500: ("Что-то пошло не так", "Обновите страницу. Если ошибка повторится, сообщите администратору клуба."),
+}
+
+
+def render_error(error):
+    code = getattr(error, "code", 500)
+    title, text = ERROR_PAGES.get(code, ERROR_PAGES[500])
+    return render_template("error.html", code=code, title=title, text=text), code
+
+
+for error_code in ERROR_PAGES:
+    app.register_error_handler(error_code, render_error)
+
+
 if __name__ == "__main__":
     app.run(debug=True)

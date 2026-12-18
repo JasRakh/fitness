@@ -1,27 +1,31 @@
 {% extends "admin/base_admin.html" %}
 {% block title %}{% if client %}Редактирование клиента{% else %}Новый клиент{% endif %}{% endblock %}
 {% block admin_content %}
-<div style="max-width: 480px;">
-    <h1 class="page-title mb-4">{% if client %}Редактирование клиента{% else %}Новый клиент{% endif %}</h1>
-    <form method="post" novalidate>
-        <div class="mb-3">
+<p class="mb-2"><a class="back-link" href="{% if client %}{{ url_for('admin.client_detail', client_id=client.id) }}{% else %}{{ url_for('admin.clients') }}{% endif %}">← {% if client %}{{ client.full_name }}{% else %}Клиенты{% endif %}</a></p>
+<h1 class="page-title mb-4">{% if client %}Редактирование клиента{% else %}Новый клиент{% endif %}</h1>
+<form class="panel form-panel" method="post" novalidate>
+    <div class="row g-3">
+        <div class="col-12">
             <label class="form-label" for="full_name">ФИО</label>
-            <input class="form-control" id="full_name" name="full_name" value="{{ form.full_name }}" required>
+            <input class="form-control" id="full_name" name="full_name" value="{{ form.full_name }}" autocomplete="off" required>
         </div>
-        <div class="mb-3">
+        <div class="col-12 col-md-6">
             <label class="form-label" for="phone">Телефон</label>
-            <input class="form-control" id="phone" name="phone" type="tel" value="{{ form.phone }}" required>
+            <input class="form-control" id="phone" name="phone" type="tel" value="{{ form.phone }}" autocomplete="off" required>
         </div>
-        <div class="mb-3">
+        <div class="col-12 col-md-6">
             <label class="form-label" for="email">Email</label>
-            <input class="form-control" id="email" name="email" type="email" value="{{ form.email }}" required>
+            <input class="form-control" id="email" name="email" type="email" value="{{ form.email }}" autocomplete="off" required>
         </div>
-        <div class="mb-3">
-            <label class="form-label" for="password">Пароль{% if client %} (оставьте пустым, чтобы не менять){% endif %}</label>
-            <input class="form-control" id="password" name="password" type="password" minlength="6" {% if not client %}required{% endif %}>
+        <div class="col-12">
+            <label class="form-label" for="password">{% if client %}Новый пароль{% else %}Пароль{% endif %}</label>
+            <input class="form-control" id="password" name="password" type="password" minlength="6" autocomplete="new-password" aria-describedby="password-hint" {% if not client %}required{% endif %}>
+            <div class="form-text" id="password-hint">{% if client %}Оставьте пустым, чтобы не менять. {% endif %}Не короче 6 символов.</div>
         </div>
+    </div>
+    <div class="form-actions">
         <button class="btn btn-primary" type="submit">Сохранить</button>
-        <a class="btn btn-link" href="{% if client %}{{ url_for('admin.client_detail', client_id=client.id) }}{% else %}{{ url_for('admin.clients') }}{% endif %}">Отмена</a>
-    </form>
-</div>
+        <a class="btn btn-outline-secondary" href="{% if client %}{{ url_for('admin.client_detail', client_id=client.id) }}{% else %}{{ url_for('admin.clients') }}{% endif %}">Отмена</a>
+    </div>
+</form>
 {% endblock %}

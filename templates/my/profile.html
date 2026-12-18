@@ -1,22 +1,25 @@
 {% extends "my/base_client.html" %}
 {% block title %}Профиль{% endblock %}
 {% block my_content %}
-<div style="max-width: 420px;">
-    <h1 class="page-title mb-4">Профиль</h1>
-    <form method="post" novalidate>
-        <div class="mb-3">
+<h1 class="page-title mb-4">Профиль</h1>
+<form class="panel form-panel" method="post" novalidate>
+    <div class="row g-3">
+        <div class="col-12">
             <label class="form-label" for="full_name">ФИО</label>
-            <input class="form-control" id="full_name" name="full_name" value="{{ form.full_name }}" required>
+            <input class="form-control" id="full_name" name="full_name" value="{{ form.full_name }}" autocomplete="name" required>
         </div>
-        <div class="mb-3">
+        <div class="col-12 col-md-6">
             <label class="form-label" for="phone">Телефон</label>
-            <input class="form-control" id="phone" name="phone" type="tel" value="{{ form.phone }}" required>
+            <input class="form-control" id="phone" name="phone" type="tel" value="{{ form.phone }}" autocomplete="tel" required>
         </div>
-        <div class="mb-3">
+        <div class="col-12 col-md-6">
             <label class="form-label" for="email">Email</label>
-            <input class="form-control" id="email" value="{{ current_user.email }}" disabled>
+            <input class="form-control" id="email" value="{{ current_user.email }}" aria-describedby="email-hint" disabled>
+            <div class="form-text" id="email-hint">Email изменить нельзя, это ваш логин.</div>
         </div>
+    </div>
+    <div class="form-actions">
         <button class="btn btn-primary" type="submit">Сохранить</button>
-    </form>
-</div>
+    </div>
+</form>
 {% endblock %}
