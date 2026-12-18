@@ -37,7 +37,7 @@
                 <td>{{ m.type }}</td>
                 <td>{{ m.start_date|dmy }} — {{ m.end_date|dmy }}</td>
                 <td>{% if m.lessons_left is none %}безлимит{% else %}{{ m.lessons_left }}{% endif %}</td>
-                <td>{{ m.price }}</td>
+                <td class="text-nowrap">{{ m.price|rub }}</td>
                 <td>{{ item.status|mstatus }}</td>
                 <td class="text-end"><a href="{{ url_for('admin.membership_edit', membership_id=m.id) }}">Изменить</a></td>
             </tr>

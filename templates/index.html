@@ -199,18 +199,31 @@
         <div class="container">
             <h2 class="section-title" data-reveal>Абонементы</h2>
             <ul class="prices">
-                {% for m in membership_types %}
+                {% for p in plans %}
                 <li class="price-row" data-reveal>
-                    <span class="price-name">{{ m.name }}</span>
-                    <span class="price-terms">
-                        {% if m.lessons_count %}{{ m.lessons_count }} {{ 'занятие' if m.lessons_count == 1 else 'занятий' }}{% else %}Без ограничения числа занятий{% endif %},
-                        действует {{ m.duration_days }} {{ 'день' if m.duration_days == 1 else 'дней' }}
-                    </span>
-                    <span class="price-value">{{ "{:,}".format(m.price).replace(",", " ") }} сум</span>
+                    <div class="price-plan">
+                        <h3 class="price-name">{{ p.name }}</h3>
+                        <p class="price-terms">
+                            {% if p.lessons_count %}Действует{% else %}Любое число занятий, действует{% endif %}
+                            {{ p.duration_days }} {{ p.duration_days|plural('день', 'дня', 'дней') }}
+                        </p>
+                    </div>
+                    <div class="price-detail">
+                        {% if p.lessons_count == 1 %}
+                        <span class="price-per">Одно посещение</span>
+                        {% elif p.per_lesson %}
+                        <span class="price-per">{{ p.per_lesson|rub }} за занятие</span>
+                        {% if p.saving > 0 %}<span class="price-saving">Дешевле разовых на {{ p.saving|rub }}</span>{% endif %}
+                        {% elif p.breakeven %}
+                        <span class="price-per">Без счёта занятий</span>
+                        <span class="price-saving">Выгоднее, если ходите чаще {{ p.breakeven - 1 }} раз</span>
+                        {% endif %}
+                    </div>
+                    <div class="price-value">{{ p.price|rub }}</div>
                 </li>
                 {% endfor %}
             </ul>
-            <p class="price-note" data-reveal>Абонемент оформляет администратор клуба после регистрации на сайте.</p>
+            <p class="price-note" data-reveal>Абонемент оформляет администратор клуба после регистрации на сайте. Цены указаны в рублях.</p>
         </div>
     </section>
 
@@ -252,9 +265,9 @@
                 <div class="col-lg-5" data-reveal>
                     <dl class="contacts">
                         <dt>Адрес</dt>
-                        <dd>г. Ташкент, ул. Примерная, 1</dd>
+                        <dd>г. Казань, ул. Баумана, 10</dd>
                         <dt>Телефон</dt>
-                        <dd><a href="tel:+998900000000">+998 90 000 00 00</a></dd>
+                        <dd><a href="tel:+78430000000">+7 (843) 000-00-00</a></dd>
                         <dt>Часы работы</dt>
                         <dd>Ежедневно, 07:00–23:00</dd>
                         <dt>Соцсети</dt>

@@ -29,7 +29,7 @@
             </select>
         </div>
         <div class="mb-3">
-            <label class="form-label" for="price">Стоимость</label>
+            <label class="form-label" for="price">Стоимость, ₽</label>
             <input class="form-control" id="price" name="price" type="number" min="0" value="{{ form.price }}" required>
         </div>
         {% else %}
@@ -38,7 +38,7 @@
             <select class="form-select" id="type_id" name="type_id">
                 {% for t in types %}
                 <option value="{{ t.id }}" data-price="{{ t.price }}" {% if form.type_id == t.id|string %}selected{% endif %}>
-                    {{ t.name }} — {{ t.price }}
+                    {{ t.name }} — {{ t.price|rub }}
                 </option>
                 {% endfor %}
             </select>
@@ -49,7 +49,7 @@
             <div class="form-text">Дата окончания посчитается автоматически, потом её можно изменить.</div>
         </div>
         <div class="mb-3">
-            <label class="form-label" for="price">Стоимость</label>
+            <label class="form-label" for="price">Стоимость, ₽</label>
             <input class="form-control" id="price" name="price" type="number" min="0" value="{{ form.price }}" required>
         </div>
         <script>

@@ -322,38 +322,63 @@
 .price-row {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.25rem 2rem;
-    padding: 1.5rem 0;
+    gap: 0.75rem 2rem;
+    padding: 1.75rem 0;
     border-bottom: 1px solid var(--border);
     align-items: center;
 }
 
 @media (min-width: 768px) {
     .price-row {
-        grid-template-columns: 1.2fr 2fr auto;
+        grid-template-columns: 1.3fr 1.2fr auto;
     }
 }
 
 .price-name {
     font-family: var(--font-head);
     font-weight: 500;
-    font-size: 1.6rem;
+    font-size: 1.75rem;
+    margin: 0 0 0.25rem;
 }
 
 .price-terms {
     color: var(--muted);
+    margin: 0;
+}
+
+.price-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.price-per {
+    font-weight: 500;
+}
+
+.price-saving {
+    color: var(--orange);
 }
 
 .price-value {
     font-family: var(--font-head);
     font-weight: 700;
-    font-size: 1.75rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1;
     white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .price-value {
+        text-align: right;
+        min-width: 9rem;
+    }
 }
 
 .price-note {
     color: var(--muted);
     margin: 1.5rem 0 0;
+    max-width: 40rem;
 }
 
 .faq {

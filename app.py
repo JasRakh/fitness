@@ -24,6 +24,45 @@ from services import (
     membership_status_label,
 )
 
+NBSP = "\u00a0"
+
+
+def format_rub(value):
+    return f"{int(value):,}".replace(",", NBSP) + NBSP + "₽"
+
+
+def plural(number, one, few, many):
+    n = abs(int(number))
+    if 11 <= n % 100 <= 14:
+        return many
+    last = n % 10
+    if last == 1:
+        return one
+    if 2 <= last <= 4:
+        return few
+    return many
+
+
+def build_plans(types):
+    single = next((t for t in types if t["lessons_count"] == 1), None)
+    rates = [t["price"] / t["lessons_count"] for t in types if t["lessons_count"]]
+    best_rate = min(rates) if rates else None
+    plans = []
+    for t in types:
+        plan = dict(t)
+        plan.update(per_lesson=None, saving=0, breakeven=None)
+        count = t["lessons_count"]
+        if count == 1:
+            plan["per_lesson"] = t["price"]
+        elif count:
+            plan["per_lesson"] = round(t["price"] / count)
+            if single:
+                plan["saving"] = max(single["price"] * count - t["price"], 0)
+        elif best_rate:
+            plan["breakeven"] = int(t["price"] // best_rate) + 1
+        plans.append(plan)
+    return plans
+
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-me")
 app.config["SESSION_COOKIE_HTTPONLY"] = True
@@ -39,6 +78,8 @@ app.add_template_filter(fmt_date, "dmy")
 app.add_template_filter(fmt_datetime, "dmyhm")
 app.add_template_filter(membership_status_label, "mstatus")
 app.add_template_filter(booking_status_label, "bstatus")
+app.add_template_filter(format_rub, "rub")
+app.add_template_filter(plural, "plural")
 
 
 class User(UserMixin):
@@ -89,15 +130,15 @@ TRAINERS = [
         "credit": {"name": "Omid Armin", "url": "https://unsplash.com/@itsomidarmin"},
     },
     {
-        "name": "Мария Ким",
+        "name": "Мария Ковалёва",
         "specialty": "Пилатес и функциональный тренинг",
         "photo": "img/trainers/maria.jpg",
         "credit": {"name": "Margaret Young", "url": "https://unsplash.com/@wildsoulmagsyogi"},
     },
     {
-        "name": "Тимур Саидов",
+        "name": "Артём Соколов",
         "specialty": "Кардио и кроссфит",
-        "photo": "img/trainers/timur.jpg",
+        "photo": "img/trainers/artem.jpg",
         "credit": {"name": "Samuel Girven", "url": "https://unsplash.com/@samuelgirven"},
     },
 ]
@@ -161,7 +202,7 @@ def landing():
         classes=classes,
         schedule_days=group_by_day(classes),
         trainers=trainers,
-        membership_types=types,
+        plans=build_plans(types),
     )
 
 
