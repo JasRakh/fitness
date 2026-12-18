@@ -1,0 +1,45 @@
+{% extends "admin/base_admin.html" %}
+{% from "_macros.html" import booking_badge %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block admin_content %}
+<p class="mb-2"><a href="{{ url_for('admin.classes') }}">← Расписание</a></p>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">{{ item.title }}</h1>
+        <div class="text-muted">
+            {{ item.datetime|dmyhm }} · {{ item.hall }} · {{ item.trainer }} · записано {{ booked }} из {{ item.capacity }}
+        </div>
+    </div>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin.class_edit', class_id=item.id) }}">Изменить / перенести</a>
+</div>
+
+<h2 class="h5">Журнал</h2>
+{% if bookings %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Клиент</th><th>Телефон</th><th>Статус</th><th>Действия</th></tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td><a href="{{ url_for('admin.client_detail', client_id=b.user_id) }}">{{ b.full_name }}</a></td>
+                <td>{{ b.phone }}</td>
+                <td>{{ booking_badge(b.status) }}</td>
+                <td>
+                    <form class="d-flex flex-wrap gap-1" method="post" action="{{ url_for('admin.booking_status', booking_id=b.id) }}">
+                        {% if b.status != 'attended' %}<button class="btn btn-sm btn-success" name="status" value="attended" type="submit">Пришёл</button>{% endif %}
+                        {% if b.status != 'no_show' %}<button class="btn btn-sm btn-warning" name="status" value="no_show" type="submit">Не пришёл</button>{% endif %}
+                        {% if b.status != 'cancelled' %}<button class="btn btn-sm btn-outline-danger" name="status" value="cancelled" type="submit">Отменить запись</button>{% endif %}
+                        {% if b.status in ('attended', 'no_show') %}<button class="btn btn-sm btn-outline-secondary" name="status" value="booked" type="submit">Сбросить</button>{% endif %}
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">Никто не записан.</p>
+{% endif %}
+{% endblock %}

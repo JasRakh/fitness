@@ -1,0 +1,26 @@
+<div class="row g-3">
+    <div class="col-12 col-md-4">
+        <label class="form-label" for="title">Название</label>
+        <input class="form-control" id="title" name="title" value="{{ form.title }}" required>
+    </div>
+    <div class="col-6 col-md-2">
+        <label class="form-label" for="hall">Зал</label>
+        <input class="form-control" id="hall" name="hall" value="{{ form.hall }}" required>
+    </div>
+    <div class="col-6 col-md-3">
+        <label class="form-label" for="trainer">Тренер</label>
+        <input class="form-control" id="trainer" name="trainer" value="{{ form.trainer }}" required>
+    </div>
+    <div class="col-6 col-md-3">
+        <label class="form-label" for="capacity">Вместимость</label>
+        <input class="form-control" id="capacity" name="capacity" type="number" min="1" value="{{ form.capacity }}" required>
+    </div>
+    <div class="col-6 col-md-3">
+        <label class="form-label" for="date">Дата</label>
+        <input class="form-control" id="date" name="date" type="date" value="{{ form.date }}" required>
+    </div>
+    <div class="col-6 col-md-3">
+        <label class="form-label" for="time">Время</label>
+        <input class="form-control" id="time" name="time" type="time" value="{{ form.time }}" required>
+    </div>
+</div>

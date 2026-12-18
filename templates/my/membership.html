@@ -1,0 +1,50 @@
+{% extends "my/base_client.html" %}
+{% from "_macros.html" import membership_badge %}
+{% block title %}Мой абонемент{% endblock %}
+{% block my_content %}
+<h1 class="h3 mb-3">Мой абонемент</h1>
+
+{% if summary %}
+{% set m = summary.membership %}
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <h2 class="h4 mb-3">{{ m.type }}</h2>
+            <span class="badge fs-6 text-bg-{{ {'active': 'success', 'expired': 'danger', 'frozen': 'info'}[summary.key] }}">{{ summary.key|mstatus }}</span>
+        </div>
+        <dl class="row mb-0">
+            <dt class="col-6 col-md-3">Остаток занятий</dt>
+            <dd class="col-6 col-md-9">{% if m.lessons_left is none %}безлимит{% else %}{{ m.lessons_left }}{% endif %}</dd>
+            <dt class="col-6 col-md-3">Действует с</dt>
+            <dd class="col-6 col-md-9">{{ m.start_date|dmy }}</dd>
+            <dt class="col-6 col-md-3">Действует до</dt>
+            <dd class="col-6 col-md-9">{{ m.end_date|dmy }}</dd>
+        </dl>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">У вас пока нет абонемента. Обратитесь к администратору клуба.</div>
+{% endif %}
+
+{% if memberships|length > 1 %}
+<h2 class="h5">История абонементов</h2>
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Тип</th><th>Период</th><th>Остаток</th><th>Статус</th></tr>
+        </thead>
+        <tbody>
+            {% for item in memberships %}
+            {% set row = item.row %}
+            <tr>
+                <td>{{ row.type }}</td>
+                <td>{{ row.start_date|dmy }} — {{ row.end_date|dmy }}</td>
+                <td>{% if row.lessons_left is none %}безлимит{% else %}{{ row.lessons_left }}{% endif %}</td>
+                <td>{{ item.status|mstatus }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

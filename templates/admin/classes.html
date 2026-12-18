@@ -1,0 +1,45 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Расписание{% endblock %}
+{% block admin_content %}
+<h1 class="h3 mb-3">Расписание</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5 mb-3">Новое занятие</h2>
+        <form method="post" novalidate>
+            {% include "admin/_class_fields.html" %}
+            <button class="btn btn-primary mt-3" type="submit">Создать</button>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.classes', start=prev_start) }}">← Неделя назад</a>
+    <strong>{{ week_start.strftime('%d.%m.%Y') }} — {{ week_end.strftime('%d.%m.%Y') }}</strong>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.classes', start=next_start) }}">Неделя вперёд →</a>
+</div>
+
+{% for day in days %}
+<h2 class="h6 mt-4 text-uppercase text-muted">{{ day.label }}, {{ day.date.strftime('%d.%m') }}</h2>
+{% if day.classes %}
+<div class="table-responsive">
+    <table class="table table-sm align-middle bg-white">
+        <tbody>
+            {% for c in day.classes %}
+            <tr>
+                <td style="width: 70px;">{{ c.datetime[11:] }}</td>
+                <td><a href="{{ url_for('admin.class_journal', class_id=c.id) }}">{{ c.title }}</a></td>
+                <td>{{ c.hall }}</td>
+                <td>{{ c.trainer }}</td>
+                <td>{{ c.booked }} / {{ c.capacity }}</td>
+                <td class="text-end"><a href="{{ url_for('admin.class_edit', class_id=c.id) }}">Изменить</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted small mb-0">Занятий нет.</p>
+{% endif %}
+{% endfor %}
+{% endblock %}

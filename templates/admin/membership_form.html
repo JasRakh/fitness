@@ -1,0 +1,65 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{% if membership %}Правка абонемента{% else %}Продажа абонемента{% endif %}{% endblock %}
+{% block admin_content %}
+<div style="max-width: 480px;">
+    <p class="mb-2"><a href="{{ url_for('admin.client_detail', client_id=client.id) }}">← {{ client.full_name }}</a></p>
+    <h1 class="h3 mb-4">{% if membership %}Правка абонемента «{{ membership.type }}»{% else %}Продажа абонемента{% endif %}</h1>
+    <form method="post" novalidate>
+        {% if membership %}
+        <div class="row g-3 mb-3">
+            <div class="col-6">
+                <label class="form-label" for="start_date">Дата начала</label>
+                <input class="form-control" id="start_date" name="start_date" type="date" value="{{ form.start_date }}" required>
+            </div>
+            <div class="col-6">
+                <label class="form-label" for="end_date">Дата окончания</label>
+                <input class="form-control" id="end_date" name="end_date" type="date" value="{{ form.end_date }}" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="lessons_left">Остаток занятий (пусто = безлимит)</label>
+            <input class="form-control" id="lessons_left" name="lessons_left" type="number" min="0" value="{{ form.lessons_left }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="status">Статус</label>
+            <select class="form-select" id="status" name="status">
+                {% for key, label in statuses.items() %}
+                <option value="{{ key }}" {% if form.status == key %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="price">Стоимость</label>
+            <input class="form-control" id="price" name="price" type="number" min="0" value="{{ form.price }}" required>
+        </div>
+        {% else %}
+        <div class="mb-3">
+            <label class="form-label" for="type_id">Тип абонемента</label>
+            <select class="form-select" id="type_id" name="type_id">
+                {% for t in types %}
+                <option value="{{ t.id }}" data-price="{{ t.price }}" {% if form.type_id == t.id|string %}selected{% endif %}>
+                    {{ t.name }} — {{ t.price }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="start_date">Дата начала</label>
+            <input class="form-control" id="start_date" name="start_date" type="date" value="{{ form.start_date }}" required>
+            <div class="form-text">Дата окончания посчитается автоматически, потом её можно изменить.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="price">Стоимость</label>
+            <input class="form-control" id="price" name="price" type="number" min="0" value="{{ form.price }}" required>
+        </div>
+        <script>
+            document.getElementById("type_id").addEventListener("change", function (event) {
+                document.getElementById("price").value = event.target.selectedOptions[0].dataset.price;
+            });
+        </script>
+        {% endif %}
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+        <a class="btn btn-link" href="{{ url_for('admin.client_detail', client_id=client.id) }}">Отмена</a>
+    </form>
+</div>
+{% endblock %}

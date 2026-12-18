@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('landing') }}">Энергия</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cabinet-nav" aria-controls="cabinet-nav" aria-expanded="false" aria-label="Меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="cabinet-nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'my.schedule' %}active{% endif %}" href="{{ url_for('my.schedule') }}">Расписание</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'my.bookings' %}active{% endif %}" href="{{ url_for('my.bookings') }}">Мои записи</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'my.membership' %}active{% endif %}" href="{{ url_for('my.membership') }}">Абонемент</a></li>
+                <li class="nav-item"><a class="nav-link {% if request.endpoint == 'my.profile' %}active{% endif %}" href="{{ url_for('my.profile') }}">Профиль</a></li>
+            </ul>
+            <a class="btn btn-outline-light btn-sm" href="{{ url_for('logout') }}">Выйти</a>
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
+    {% include "_flash.html" %}
+    {% block my_content %}{% endblock %}
+</main>
+{% endblock %}

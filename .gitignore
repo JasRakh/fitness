@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+fitness.db
+.DS_Store

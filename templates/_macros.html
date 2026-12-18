@@ -1,0 +1,13 @@
+{% macro membership_badge(summary) %}
+{% if not summary %}
+<span class="badge text-bg-secondary">Нет абонемента</span>
+{% else %}
+{% set m = summary.membership %}
+<span class="badge text-bg-{{ {'active': 'success', 'expired': 'danger', 'frozen': 'info'}[summary.key] }}">{{ summary.key|mstatus }}</span>
+<small class="text-muted">до {{ m.end_date|dmy }}{% if m.lessons_left is not none %}, осталось {{ m.lessons_left }}{% else %}, безлимит{% endif %}</small>
+{% endif %}
+{% endmacro %}
+
+{% macro booking_badge(status) %}
+<span class="badge text-bg-{{ {'booked': 'primary', 'attended': 'success', 'no_show': 'warning', 'cancelled': 'secondary'}[status] }}">{{ status|bstatus }}</span>
+{% endmacro %}

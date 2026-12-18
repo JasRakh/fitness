@@ -1,0 +1,75 @@
+{% extends "admin/base_admin.html" %}
+{% from "_macros.html" import membership_badge, booking_badge %}
+{% block title %}{{ client.full_name }}{% endblock %}
+{% block admin_content %}
+<p class="mb-2"><a href="{{ url_for('admin.clients') }}">← Клиенты</a></p>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">
+            {{ client.full_name }}
+            {% if client.archived %}<span class="badge text-bg-secondary">архив</span>{% endif %}
+        </h1>
+        <div class="text-muted">{{ client.phone }} · {{ client.email }}</div>
+        <div class="mt-2">{{ membership_badge(summary) }}</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" href="{{ url_for('admin.client_edit', client_id=client.id) }}">Редактировать</a>
+        <form method="post" action="{{ url_for('admin.client_archive', client_id=client.id) }}">
+            <button class="btn btn-outline-secondary" type="submit">{% if client.archived %}Вернуть из архива{% else %}В архив{% endif %}</button>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h5 mb-0">Абонементы</h2>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('admin.membership_new', user=client.id) }}">Продать абонемент</a>
+</div>
+{% if memberships %}
+<div class="table-responsive mb-4">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Тип</th><th>Период</th><th>Остаток</th><th>Стоимость</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for item in memberships %}
+            {% set m = item.row %}
+            <tr>
+                <td>{{ m.type }}</td>
+                <td>{{ m.start_date|dmy }} — {{ m.end_date|dmy }}</td>
+                <td>{% if m.lessons_left is none %}безлимит{% else %}{{ m.lessons_left }}{% endif %}</td>
+                <td>{{ m.price }}</td>
+                <td>{{ item.status|mstatus }}</td>
+                <td class="text-end"><a href="{{ url_for('admin.membership_edit', membership_id=m.id) }}">Изменить</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted mb-4">Абонементов нет.</p>
+{% endif %}
+
+<h2 class="h5">История посещений</h2>
+{% if history %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Дата</th><th>Занятие</th><th>Зал</th><th>Тренер</th><th>Статус</th></tr>
+        </thead>
+        <tbody>
+            {% for h in history %}
+            <tr>
+                <td>{{ h.datetime|dmyhm }}</td>
+                <td><a href="{{ url_for('admin.class_journal', class_id=h.class_id) }}">{{ h.title }}</a></td>
+                <td>{{ h.hall }}</td>
+                <td>{{ h.trainer }}</td>
+                <td>{{ booking_badge(h.status) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">Записей пока нет.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "my/base_client.html" %}
+{% block title %}Профиль{% endblock %}
+{% block my_content %}
+<div style="max-width: 420px;">
+    <h1 class="h3 mb-4">Профиль</h1>
+    <form method="post" novalidate>
+        <div class="mb-3">
+            <label class="form-label" for="full_name">ФИО</label>
+            <input class="form-control" id="full_name" name="full_name" value="{{ form.full_name }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="phone">Телефон</label>
+            <input class="form-control" id="phone" name="phone" type="tel" value="{{ form.phone }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" id="email" value="{{ current_user.email }}" disabled>
+        </div>
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}

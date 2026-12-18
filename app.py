@@ -1,0 +1,192 @@
+import os
+from datetime import datetime, timedelta
+
+from flask import Flask, flash, redirect, render_template, request, url_for
+from flask_login import (
+    LoginManager,
+    UserMixin,
+    current_user,
+    login_user,
+    logout_user,
+)
+
+from access import home_for
+from admin import bp as admin_bp
+from client import bp as client_bp
+from db import check_password, get_db, hash_password
+from services import (
+    DATETIME_FORMAT,
+    WEEKDAYS,
+    booking_status_label,
+    fmt_date,
+    fmt_datetime,
+    is_valid_email,
+    membership_status_label,
+)
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-me")
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+login_manager = LoginManager(app)
+login_manager.login_view = "login"
+login_manager.login_message = None
+
+app.register_blueprint(admin_bp)
+app.register_blueprint(client_bp)
+app.add_template_filter(fmt_date, "dmy")
+app.add_template_filter(fmt_datetime, "dmyhm")
+app.add_template_filter(membership_status_label, "mstatus")
+app.add_template_filter(booking_status_label, "bstatus")
+
+
+class User(UserMixin):
+    def __init__(self, row):
+        self.id = row["id"]
+        self.full_name = row["full_name"]
+        self.phone = row["phone"]
+        self.email = row["email"]
+        self.role = row["role"]
+        self.archived = bool(row["archived"])
+
+    @property
+    def is_active(self):
+        return not self.archived
+
+
+def fetch_user(where, value):
+    conn = get_db()
+    row = conn.execute(f"SELECT * FROM users WHERE {where} = ?", (value,)).fetchone()
+    conn.close()
+    return User(row) if row else None
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    return fetch_user("id", user_id)
+
+
+@app.context_processor
+def inject_cabinet_url():
+    context = {"now_year": datetime.now().year, "cabinet_url": None}
+    if current_user.is_authenticated:
+        context["cabinet_url"] = home_for(current_user)
+    return context
+
+
+TRAINERS = [
+    {"name": "Анна Крылова", "specialty": "Йога и стретчинг"},
+    {"name": "Дмитрий Орлов", "specialty": "Силовые тренировки"},
+    {"name": "Мария Ким", "specialty": "Пилатес и функциональный тренинг"},
+    {"name": "Тимур Саидов", "specialty": "Кардио и кроссфит"},
+]
+
+
+def upcoming_classes(days=7):
+    now = datetime.now()
+    conn = get_db()
+    rows = conn.execute(
+        """
+        SELECT c.*, c.capacity - (
+            SELECT COUNT(*) FROM bookings b
+            WHERE b.class_id = c.id AND b.status != 'cancelled'
+        ) AS free_places
+        FROM classes c
+        WHERE c.datetime >= ? AND c.datetime < ?
+        ORDER BY c.datetime
+        """,
+        (now.strftime(DATETIME_FORMAT), (now + timedelta(days=days)).strftime(DATETIME_FORMAT)),
+    ).fetchall()
+    conn.close()
+    result = []
+    for row in rows:
+        moment = datetime.strptime(row["datetime"], DATETIME_FORMAT)
+        result.append(
+            {
+                "weekday": WEEKDAYS[moment.weekday()],
+                "date": moment.strftime("%d.%m"),
+                "time": moment.strftime("%H:%M"),
+                "title": row["title"],
+                "hall": row["hall"],
+                "trainer": row["trainer"],
+                "free_places": max(row["free_places"], 0),
+            }
+        )
+    return result
+
+
+@app.route("/")
+def landing():
+    conn = get_db()
+    types = conn.execute("SELECT * FROM membership_types ORDER BY price").fetchall()
+    conn.close()
+    return render_template(
+        "index.html",
+        classes=upcoming_classes(),
+        trainers=TRAINERS,
+        membership_types=types,
+    )
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if current_user.is_authenticated:
+        return redirect(home_for(current_user))
+    form = {"full_name": "", "phone": "", "email": ""}
+    if request.method == "POST":
+        form["full_name"] = request.form.get("full_name", "").strip()
+        form["phone"] = request.form.get("phone", "").strip()
+        form["email"] = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        error = None
+        if not form["full_name"] or not form["phone"] or not form["email"] or not password:
+            error = "Заполните все поля."
+        elif not is_valid_email(form["email"]):
+            error = "Введите корректный email."
+        elif len(password) < 6:
+            error = "Пароль должен быть не короче 6 символов."
+        elif fetch_user("email", form["email"]):
+            error = "Пользователь с таким email уже существует."
+        if error:
+            flash(error, "danger")
+        else:
+            conn = get_db()
+            conn.execute(
+                "INSERT INTO users (full_name, phone, email, password_hash, role) VALUES (?, ?, ?, ?, 'client')",
+                (form["full_name"], form["phone"], form["email"], hash_password(password)),
+            )
+            conn.commit()
+            conn.close()
+            login_user(fetch_user("email", form["email"]))
+            return redirect(url_for("my.schedule"))
+    return render_template("register.html", form=form)
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if current_user.is_authenticated:
+        return redirect(home_for(current_user))
+    email = ""
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        conn = get_db()
+        row = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+        conn.close()
+        if row and not row["archived"] and check_password(password, row["password_hash"]):
+            user = User(row)
+            login_user(user)
+            return redirect(home_for(user))
+        flash("Неверный email или пароль.", "danger")
+    return render_template("login.html", email=email)
+
+
+@app.route("/logout")
+def logout():
+    logout_user()
+    return redirect(url_for("landing"))
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

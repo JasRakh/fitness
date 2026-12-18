@@ -1,0 +1,59 @@
+{% extends "my/base_client.html" %}
+{% from "_macros.html" import booking_badge %}
+{% block title %}Мои записи{% endblock %}
+{% block my_content %}
+<h1 class="h3 mb-3">Мои записи</h1>
+
+<h2 class="h5">Предстоящие</h2>
+{% if upcoming %}
+<div class="table-responsive mb-4">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Дата</th><th>Занятие</th><th>Зал</th><th>Тренер</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for b in upcoming %}
+            <tr>
+                <td>{{ b.datetime|dmyhm }}</td>
+                <td>{{ b.title }}</td>
+                <td>{{ b.hall }}</td>
+                <td>{{ b.trainer }}</td>
+                <td>{{ booking_badge(b.status) }}</td>
+                <td class="text-end">
+                    <form method="post" action="{{ url_for('my.cancel', booking_id=b.id) }}">
+                        <button class="btn btn-outline-danger btn-sm" type="submit">Отменить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted mb-4">Предстоящих записей нет. <a href="{{ url_for('my.schedule') }}">Выбрать занятие</a></p>
+{% endif %}
+
+<h2 class="h5">Прошедшие и отменённые</h2>
+{% if past %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Дата</th><th>Занятие</th><th>Зал</th><th>Тренер</th><th>Статус</th></tr>
+        </thead>
+        <tbody>
+            {% for b in past %}
+            <tr>
+                <td>{{ b.datetime|dmyhm }}</td>
+                <td>{{ b.title }}</td>
+                <td>{{ b.hall }}</td>
+                <td>{{ b.trainer }}</td>
+                <td>{{ booking_badge(b.status) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">Пока пусто.</p>
+{% endif %}
+{% endblock %}

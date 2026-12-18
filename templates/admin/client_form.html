@@ -1,0 +1,27 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{% if client %}Редактирование клиента{% else %}Новый клиент{% endif %}{% endblock %}
+{% block admin_content %}
+<div style="max-width: 480px;">
+    <h1 class="h3 mb-4">{% if client %}Редактирование клиента{% else %}Новый клиент{% endif %}</h1>
+    <form method="post" novalidate>
+        <div class="mb-3">
+            <label class="form-label" for="full_name">ФИО</label>
+            <input class="form-control" id="full_name" name="full_name" value="{{ form.full_name }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="phone">Телефон</label>
+            <input class="form-control" id="phone" name="phone" type="tel" value="{{ form.phone }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" id="email" name="email" type="email" value="{{ form.email }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="password">Пароль{% if client %} (оставьте пустым, чтобы не менять){% endif %}</label>
+            <input class="form-control" id="password" name="password" type="password" minlength="6" {% if not client %}required{% endif %}>
+        </div>
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+        <a class="btn btn-link" href="{% if client %}{{ url_for('admin.client_detail', client_id=client.id) }}{% else %}{{ url_for('admin.clients') }}{% endif %}">Отмена</a>
+    </form>
+</div>
+{% endblock %}
