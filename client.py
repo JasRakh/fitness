@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user
@@ -12,6 +12,7 @@ from services import (
     effective_status,
     find_chargeable_membership,
     membership_summary,
+    parse_date,
     today_str,
     week_start_from,
 )
@@ -31,6 +32,35 @@ def now_str():
 def back_to_schedule(class_day=None):
     start = week_start_from(class_day or today_str()).strftime(DATE_FORMAT)
     return redirect(url_for("my.schedule", start=start))
+
+
+def membership_progress(membership):
+    start = parse_date(membership["start_date"])
+    end = parse_date(membership["end_date"])
+    today = date.today()
+    total = max((end - start).days, 1)
+    days_left = max((end - today).days, 0)
+    elapsed = min(max((today - start).days, 0), total)
+    return {"days_left": days_left, "total_days": total, "percent": round(elapsed * 100 / total)}
+
+
+def next_booking(conn):
+    return conn.execute(
+        """
+        SELECT b.id, c.title, c.hall, c.trainer, c.datetime
+        FROM bookings b JOIN classes c ON c.id = b.class_id
+        WHERE b.user_id = ? AND b.status = 'booked' AND c.datetime >= ?
+        ORDER BY c.datetime
+        LIMIT 1
+        """,
+        (current_user.id, now_str()),
+    ).fetchone()
+
+
+def summary_context(conn, memberships):
+    summary = membership_summary(memberships)
+    progress = membership_progress(summary["membership"]) if summary else None
+    return {"summary": summary, "progress": progress, "next_booking": next_booking(conn)}
 
 
 def class_state(item, now, has_membership):
@@ -74,8 +104,9 @@ def schedule():
     for row in rows:
         has_membership = find_chargeable_membership(conn, current_user.id, row["datetime"][:10]) is not None
         items.append({"row": row, "state": class_state(row, now, has_membership)})
+    summary_ctx = summary_context(conn, memberships)
     conn.close()
-    summary = membership_summary(memberships)
+    summary = summary_ctx["summary"]
     days = []
     for offset in range(7):
         day = week_start + timedelta(days=offset)
@@ -96,6 +127,7 @@ def schedule():
         next_start=week_end.strftime(DATE_FORMAT),
         can_go_back=week_start > current_week,
         no_active_membership=summary is None or summary["key"] != "active",
+        **summary_ctx,
     )
 
 
@@ -188,10 +220,12 @@ def bookings():
         """,
         (current_user.id,),
     ).fetchall()
+    memberships = conn.execute("SELECT * FROM memberships WHERE user_id = ?", (current_user.id,)).fetchall()
+    summary_ctx = summary_context(conn, memberships)
     conn.close()
     upcoming = [r for r in rows if r["status"] == "booked" and r["datetime"] >= now]
     past = [r for r in reversed(rows) if r not in upcoming]
-    return render_template("my/bookings.html", upcoming=upcoming, past=past)
+    return render_template("my/bookings.html", upcoming=upcoming, past=past, **summary_ctx)
 
 
 @bp.route("/membership")
@@ -201,9 +235,11 @@ def membership():
         "SELECT * FROM memberships WHERE user_id = ? ORDER BY end_date DESC, id DESC", (current_user.id,)
     ).fetchall()
     conn.close()
+    summary = membership_summary(rows)
     return render_template(
         "my/membership.html",
-        summary=membership_summary(rows),
+        summary=summary,
+        progress=membership_progress(summary["membership"]) if summary else None,
         memberships=[{"row": m, "status": effective_status(m)} for m in rows],
     )
 

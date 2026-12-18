@@ -715,3 +715,109 @@ label {
     font-size: 1.15rem;
     margin: 1rem 0 2rem;
 }
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.summary-item + .summary-item {
+    border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+    .summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .summary-item + .summary-item {
+        border-top: 0;
+        border-left: 1px solid var(--border);
+    }
+}
+
+.summary .stat-value {
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+}
+
+.summary-link {
+    color: var(--text);
+    text-decoration: none;
+    align-self: flex-start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.summary-link:hover .stat-value {
+    color: var(--orange);
+}
+
+.summary-sub {
+    color: var(--muted);
+}
+
+.schedule-day-sm {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+}
+
+.is-past .schedule-row {
+    opacity: 0.8;
+}
+
+.empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.empty-state p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.term {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    margin-top: 1.75rem;
+    overflow: hidden;
+}
+
+.term-bar {
+    display: block;
+    height: 100%;
+    background: var(--orange);
+    border-radius: 999px;
+}
+
+.term-caption {
+    color: var(--muted);
+    margin: 0.6rem 0 0;
+}
+
+.nav-user {
+    color: var(--muted);
+}

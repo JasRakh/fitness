@@ -4,6 +4,8 @@
 {% block my_content %}
 <h1 class="page-title mb-4">Расписание</h1>
 
+{% include "my/_summary.html" %}
+
 {% if no_active_membership %}
 <div class="alert alert-warning" role="status">
     У вас нет активного абонемента, запись недоступна. Обратитесь к администратору клуба.

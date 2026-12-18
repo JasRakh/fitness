@@ -1,0 +1,27 @@
+<section class="summary" aria-label="Кратко о вас">
+    <div class="summary-item">
+        <span class="stat-label">Абонемент</span>
+        {% if summary %}
+        {% set m = summary.membership %}
+        <a class="summary-link" href="{{ url_for('my.membership') }}">
+            <span class="stat-value">{% if m.lessons_left is none %}Безлимит{% else %}{{ m.lessons_left }} {{ m.lessons_left|plural('занятие', 'занятия', 'занятий') }}{% endif %}</span>
+        </a>
+        <span class="summary-sub">
+            {{ m.type }}, {% if summary.key == 'active' %}до {{ m.end_date|dmy }}{% if progress and progress.days_left <= 7 %}, осталось {{ progress.days_left }} {{ progress.days_left|plural('день', 'дня', 'дней') }}{% endif %}{% else %}{{ summary.key|mstatus|lower }}{% endif %}
+        </span>
+        {% else %}
+        <span class="stat-value">Нет</span>
+        <span class="summary-sub">Абонемент оформляет администратор клуба</span>
+        {% endif %}
+    </div>
+    <div class="summary-item">
+        <span class="stat-label">Ближайшая запись</span>
+        {% if next_booking %}
+        <a class="summary-link" href="{{ url_for('my.bookings') }}"><span class="stat-value">{{ next_booking.title }}</span></a>
+        <span class="summary-sub">{{ next_booking.datetime|dmyhm }}, {{ next_booking.hall }}</span>
+        {% else %}
+        <span class="stat-value">Нет записей</span>
+        <span class="summary-sub">Выберите занятие в расписании ниже</span>
+        {% endif %}
+    </div>
+</section>

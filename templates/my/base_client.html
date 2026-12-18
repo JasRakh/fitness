@@ -13,7 +13,10 @@
                 <li class="nav-item"><a class="nav-link {% if request.endpoint == 'my.membership' %}active{% endif %}" href="{{ url_for('my.membership') }}">Абонемент</a></li>
                 <li class="nav-item"><a class="nav-link {% if request.endpoint == 'my.profile' %}active{% endif %}" href="{{ url_for('my.profile') }}">Профиль</a></li>
             </ul>
-            <div class="py-2 py-md-0"><a class="btn-ghost" href="{{ url_for('logout') }}">Выйти</a></div>
+            <div class="d-flex align-items-center gap-3 py-2 py-md-0">
+                <span class="nav-user">{{ current_user.full_name.split()[0] }}</span>
+                <a class="btn-ghost" href="{{ url_for('logout') }}">Выйти</a>
+            </div>
         </div>
     </div>
 </nav>

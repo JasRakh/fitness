@@ -24,6 +24,12 @@
             <dd class="stat-value stat-value-sm m-0">{{ m.end_date|dmy }}</dd>
         </div>
     </dl>
+    {% if summary.key == 'active' and progress %}
+    <div class="term" role="progressbar" aria-label="Срок абонемента" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress.percent }}">
+        <span class="term-bar" style="width: {{ progress.percent }}%"></span>
+    </div>
+    <p class="term-caption">Осталось {{ progress.days_left }} {{ progress.days_left|plural('день', 'дня', 'дней') }} из {{ progress.total_days }}</p>
+    {% endif %}
 </section>
 {% else %}
 <div class="alert alert-warning" role="status">У вас пока нет абонемента. Обратитесь к администратору клуба.</div>
