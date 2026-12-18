@@ -116,14 +116,26 @@ def upcoming_classes(days=7):
     return result
 
 
+def group_by_day(classes):
+    days = []
+    for item in classes:
+        key = (item["weekday"], item["date"])
+        if not days or days[-1]["key"] != key:
+            days.append({"key": key, "weekday": item["weekday"], "date": item["date"], "classes": []})
+        days[-1]["classes"].append(item)
+    return days
+
+
 @app.route("/")
 def landing():
     conn = get_db()
     types = conn.execute("SELECT * FROM membership_types ORDER BY price").fetchall()
     conn.close()
+    classes = upcoming_classes()
     return render_template(
         "index.html",
-        classes=upcoming_classes(),
+        classes=classes,
+        schedule_days=group_by_day(classes),
         trainers=TRAINERS,
         membership_types=types,
     )

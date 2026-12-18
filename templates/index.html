@@ -1,192 +1,282 @@
 {% extends "base.html" %}
-{% block title %}Фитнес-клуб «Энергия»{% endblock %}
+{% block title %}Фитнес-клуб «Энергия»: групповые занятия и запись онлайн{% endblock %}
+{% block body_class %}landing{% endblock %}
+{% block head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/landing.css') }}" rel="stylesheet">
+{% endblock %}
 {% block content %}
-<header class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+{% set cta_url = cabinet_url or url_for('register') %}
+{% set next_class = classes[0] if classes else none %}
+
+<a class="skip-link" href="#main">К содержимому</a>
+
+<header class="site-header navbar navbar-expand-lg navbar-dark sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="#top">Энергия</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Меню">
+        <a class="navbar-brand brand" href="#top">Энергия</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="#about">О клубе</a></li>
                 <li class="nav-item"><a class="nav-link" href="#schedule">Расписание</a></li>
                 <li class="nav-item"><a class="nav-link" href="#trainers">Тренеры</a></li>
                 <li class="nav-item"><a class="nav-link" href="#prices">Цены</a></li>
                 <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
             </ul>
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-column flex-lg-row gap-2 py-2 py-lg-0">
                 {% if cabinet_url %}
-                <a class="btn btn-outline-light" href="{{ cabinet_url }}">Мой кабинет</a>
+                <a class="btn-ghost" href="{{ cabinet_url }}">Мой кабинет</a>
                 {% else %}
-                <a class="btn btn-outline-light" href="{{ url_for('login') }}">Войти</a>
-                <a class="btn btn-warning" href="{{ url_for('register') }}">Записаться</a>
+                <a class="btn-ghost" href="{{ url_for('login') }}">Войти</a>
+                <a class="btn-energy" href="{{ url_for('register') }}">Записаться</a>
                 {% endif %}
             </div>
         </div>
     </div>
 </header>
 
-<section id="top" class="hero text-white d-flex align-items-center">
-    <div class="container py-5">
-        <h1 class="display-4 fw-bold">Фитнес-клуб «Энергия»</h1>
-        <p class="lead col-lg-6">Современные залы, опытные тренеры и расписание, которое подстраивается под вас.</p>
-        <a class="btn btn-warning btn-lg" href="{{ cabinet_url or url_for('register') }}">Записаться на тренировку</a>
-    </div>
-</section>
-
-<section id="about" class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5">О клубе</h2>
-        <div class="row g-4">
-            <div class="col-12 col-md-6 col-lg-3">
-                <div class="feature h-100 text-center p-4">
-                    <div class="feature-icon" aria-hidden="true">🏋️</div>
-                    <h3 class="h5">Современные залы</h3>
-                    <p class="mb-0 text-muted">Новое оборудование и просторные залы для любых тренировок.</p>
+<main id="main">
+    <section id="top" class="hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <h1 class="hero-title" data-hero>Фитнес-клуб «Энергия»</h1>
+                    <p class="hero-lead" data-hero>Групповые занятия по расписанию. Выберите время и запишитесь онлайн, без звонков.</p>
+                    <div class="d-flex flex-wrap gap-3" data-hero>
+                        <a class="btn-energy btn-lg-energy" href="{{ cta_url }}">Записаться на занятие</a>
+                        <a class="btn-ghost btn-lg-energy" href="#schedule">Смотреть расписание</a>
+                    </div>
                 </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-3">
-                <div class="feature h-100 text-center p-4">
-                    <div class="feature-icon" aria-hidden="true">🎯</div>
-                    <h3 class="h5">Опытные тренеры</h3>
-                    <p class="mb-0 text-muted">Сертифицированные специалисты подберут программу под вашу цель.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-3">
-                <div class="feature h-100 text-center p-4">
-                    <div class="feature-icon" aria-hidden="true">🗓️</div>
-                    <h3 class="h5">Удобное расписание</h3>
-                    <p class="mb-0 text-muted">Занятия утром, днём и вечером, запись онлайн в пару кликов.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-3">
-                <div class="feature h-100 text-center p-4">
-                    <div class="feature-icon" aria-hidden="true">💳</div>
-                    <h3 class="h5">Доступные абонементы</h3>
-                    <p class="mb-0 text-muted">От разового посещения до безлимита на месяц.</p>
+                <div class="col-lg-5">
+                    <div class="hero-art" data-hero>
+                        <div class="hero-block hero-block-1" aria-hidden="true"></div>
+                        <div class="hero-block hero-block-2" aria-hidden="true"></div>
+                        <div class="next-class">
+                            {% if next_class %}
+                            <p class="next-class-label">Ближайшее занятие</p>
+                            <p class="next-class-title">{{ next_class.title }}</p>
+                            <p class="next-class-when">{{ next_class.weekday }}, {{ next_class.date }} в {{ next_class.time }}</p>
+                            <p class="next-class-meta">{{ next_class.hall }}, тренер {{ next_class.trainer }}</p>
+                            <p class="next-class-places">Свободно мест: {{ next_class.free_places }}</p>
+                            {% else %}
+                            <p class="next-class-label">Расписание</p>
+                            <p class="next-class-title">Занятия скоро появятся</p>
+                            <p class="next-class-meta">Загляните сюда позже или войдите в личный кабинет.</p>
+                            {% endif %}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="schedule" class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-5">Расписание на неделю</h2>
-        {% if classes %}
-        <div class="table-responsive">
-            <table class="table table-hover align-middle bg-white">
-                <thead class="table-dark">
-                    <tr>
-                        <th>День</th>
-                        <th>Время</th>
-                        <th>Занятие</th>
-                        <th>Зал</th>
-                        <th>Тренер</th>
-                        <th>Свободно мест</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for c in classes %}
-                    <tr>
-                        <td>{{ c.weekday }}, {{ c.date }}</td>
-                        <td>{{ c.time }}</td>
-                        <td>{{ c.title }}</td>
-                        <td>{{ c.hall }}</td>
-                        <td>{{ c.trainer }}</td>
-                        <td>{{ c.free_places }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+    <section id="about" class="section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5" data-reveal>
+                    <h2 class="section-title">Тренируйтесь тогда, когда удобно</h2>
+                    <p class="section-lead">Залы, тренеры и расписание в одном месте. Запись и абонемент всегда под рукой в личном кабинете.</p>
+                </div>
+                <div class="col-lg-7">
+                    <ul class="advantages">
+                        <li data-reveal>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>
+                            <div>
+                                <h3>Современные залы</h3>
+                                <p>Новое оборудование и достаточно места для групповых занятий.</p>
+                            </div>
+                        </li>
+                        <li data-reveal>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21 12 18.5 16.5 21 15 13.5"/></svg>
+                            <div>
+                                <h3>Опытные тренеры</h3>
+                                <p>Тренеры подскажут нагрузку и технику для вашего уровня.</p>
+                            </div>
+                        </li>
+                        <li data-reveal>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                            <div>
+                                <h3>Удобное расписание</h3>
+                                <p>Занятия в разное время. Свободные места видно сразу.</p>
+                            </div>
+                        </li>
+                        <li data-reveal>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+                            <div>
+                                <h3>Понятные абонементы</h3>
+                                <p>От разового посещения до безлимита на месяц.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
-        {% else %}
-        <p class="text-center text-muted">На ближайшую неделю занятий пока нет.</p>
-        {% endif %}
-        <div class="text-center mt-4">
-            <a class="btn btn-primary btn-lg" href="{{ cabinet_url or url_for('register') }}">Записаться</a>
-            {% if not cabinet_url %}
-            <a class="btn btn-link" href="{{ url_for('login') }}">Уже есть аккаунт? Войти</a>
+    </section>
+
+    <section id="how" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title" data-reveal>Как записаться</h2>
+            <ol class="steps">
+                <li data-reveal>
+                    <h3>Зарегистрируйтесь</h3>
+                    <p>Укажите ФИО, телефон и email. Это займёт минуту.</p>
+                </li>
+                <li data-reveal>
+                    <h3>Оформите абонемент</h3>
+                    <p>Абонемент оформляет администратор клуба. Без него запись недоступна.</p>
+                </li>
+                <li data-reveal>
+                    <h3>Выберите занятие</h3>
+                    <p>Откройте расписание в личном кабинете и нажмите «Записаться».</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="schedule" class="section">
+        <div class="container">
+            <h2 class="section-title" data-reveal>Расписание на неделю</h2>
+            {% if schedule_days %}
+            <div class="schedule">
+                {% for day in schedule_days %}
+                <div class="schedule-day" data-reveal>
+                    <h3 class="schedule-date">{{ day.weekday }}, {{ day.date }}</h3>
+                    <ul class="schedule-list">
+                        {% for c in day.classes %}
+                        <li class="schedule-row">
+                            <span class="schedule-time">{{ c.time }}</span>
+                            <span class="schedule-what">
+                                <span class="schedule-title">{{ c.title }}</span>
+                                <span class="schedule-meta">{{ c.hall }}, {{ c.trainer }}</span>
+                            </span>
+                            <span class="schedule-places {% if c.free_places == 0 %}is-full{% endif %}">
+                                {% if c.free_places == 0 %}Мест нет{% else %}Мест: {{ c.free_places }}{% endif %}
+                            </span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="section-lead">На ближайшую неделю занятий пока нет.</p>
             {% endif %}
+            <div class="mt-5" data-reveal>
+                <a class="btn-energy btn-lg-energy" href="{{ cta_url }}">Записаться на занятие</a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="trainers" class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5">Тренеры</h2>
-        <div class="row g-4">
-            {% for t in trainers %}
-            <div class="col-12 col-sm-6 col-lg-3">
-                <div class="card h-100 text-center border-0 shadow-sm">
-                    <div class="trainer-photo" role="img" aria-label="Фото тренера"></div>
-                    <div class="card-body">
-                        <h3 class="h5 card-title">{{ t.name }}</h3>
-                        <p class="card-text text-muted">{{ t.specialty }}</p>
+    <section id="trainers" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title" data-reveal>Тренеры</h2>
+            <ul class="trainers">
+                {% for t in trainers %}
+                <li data-reveal>
+                    <div class="trainer-photo" role="img" aria-label="Место для фото: {{ t.name }}">
+                        <span aria-hidden="true">{{ t.name.split()[0][0] }}{{ t.name.split()[-1][0] }}</span>
                     </div>
-                </div>
-            </div>
-            {% endfor %}
+                    <h3>{{ t.name }}</h3>
+                    <p>{{ t.specialty }}</p>
+                </li>
+                {% endfor %}
+            </ul>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="prices" class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-5">Абонементы</h2>
-        <div class="row g-4 justify-content-center">
-            {% for m in membership_types %}
-            <div class="col-12 col-sm-6 col-lg-3">
-                <div class="card h-100 text-center border-0 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <h3 class="h5 card-title">{{ m.name }}</h3>
-                        <p class="display-6 fw-bold my-3">{{ "{:,}".format(m.price).replace(",", " ") }} <small class="fs-6 text-muted">сум</small></p>
-                        <p class="text-muted mt-auto mb-0">
-                            {% if m.lessons_count %}{{ m.lessons_count }} зан.{% else %}Без ограничений{% endif %}
-                            · {{ m.duration_days }} дн.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
+    <section id="prices" class="section">
+        <div class="container">
+            <h2 class="section-title" data-reveal>Абонементы</h2>
+            <ul class="prices">
+                {% for m in membership_types %}
+                <li class="price-row" data-reveal>
+                    <span class="price-name">{{ m.name }}</span>
+                    <span class="price-terms">
+                        {% if m.lessons_count %}{{ m.lessons_count }} {{ 'занятие' if m.lessons_count == 1 else 'занятий' }}{% else %}Без ограничения числа занятий{% endif %},
+                        действует {{ m.duration_days }} {{ 'день' if m.duration_days == 1 else 'дней' }}
+                    </span>
+                    <span class="price-value">{{ "{:,}".format(m.price).replace(",", " ") }} сум</span>
+                </li>
+                {% endfor %}
+            </ul>
+            <p class="price-note" data-reveal>Абонемент оформляет администратор клуба после регистрации на сайте.</p>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="contacts" class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5">Контакты</h2>
-        <div class="row g-4">
-            <div class="col-12 col-lg-5">
-                <ul class="list-unstyled fs-5">
-                    <li class="mb-3"><strong>Адрес:</strong> г. Ташкент, ул. Примерная, 1</li>
-                    <li class="mb-3"><strong>Телефон:</strong> +998 90 000 00 00</li>
-                    <li class="mb-3"><strong>Часы работы:</strong> ежедневно, 07:00–23:00</li>
-                    <li class="mb-3">
-                        <strong>Соцсети:</strong>
-                        <a href="#" class="me-2">Instagram</a>
-                        <a href="#" class="me-2">Telegram</a>
-                        <a href="#">Facebook</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-12 col-lg-7">
-                <div class="map-placeholder d-flex align-items-center justify-content-center text-muted">
-                    Здесь будет карта
-                </div>
+    <section id="faq" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title" data-reveal>Частые вопросы</h2>
+            <div class="faq">
+                <details data-reveal>
+                    <summary>Когда списывается занятие?</summary>
+                    <p>Занятие списывается с абонемента, когда администратор отмечает, что вы пришли. При записи за вами только закрепляется место.</p>
+                </details>
+                <details data-reveal>
+                    <summary>Можно ли отменить запись?</summary>
+                    <p>Да, в личном кабинете, пока занятие не началось. Остаток абонемента при этом не меняется.</p>
+                </details>
+                <details data-reveal>
+                    <summary>Почему я не могу записаться?</summary>
+                    <p>Запись доступна при активном абонементе с остатком занятий, пока на занятии есть свободные места. Если кнопка неактивна, обратитесь к администратору клуба.</p>
+                </details>
+                <details data-reveal>
+                    <summary>Что в личном кабинете?</summary>
+                    <p>Расписание с записью, ваши записи, данные абонемента и профиль.</p>
+                </details>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<footer class="bg-dark text-white-50 py-4">
+    <section class="cta-band">
+        <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4" data-reveal>
+            <h2 class="cta-title">Выберите занятие на этой неделе</h2>
+            <a class="btn-dark-energy btn-lg-energy" href="{{ cta_url }}">{% if cabinet_url %}Перейти в кабинет{% else %}Создать аккаунт{% endif %}</a>
+        </div>
+    </section>
+
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="section-title" data-reveal>Контакты</h2>
+            <div class="row g-5">
+                <div class="col-lg-5" data-reveal>
+                    <dl class="contacts">
+                        <dt>Адрес</dt>
+                        <dd>г. Ташкент, ул. Примерная, 1</dd>
+                        <dt>Телефон</dt>
+                        <dd><a href="tel:+998900000000">+998 90 000 00 00</a></dd>
+                        <dt>Часы работы</dt>
+                        <dd>Ежедневно, 07:00–23:00</dd>
+                        <dt>Соцсети</dt>
+                        <dd>
+                            <a href="#">Instagram</a>,
+                            <a href="#">Telegram</a>,
+                            <a href="#">Facebook</a>
+                        </dd>
+                    </dl>
+                </div>
+                <div class="col-lg-7" data-reveal>
+                    <div class="map-stub" role="img" aria-label="Место для карты">Здесь будет карта</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
     <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
         <span>© {{ now_year }} Фитнес-клуб «Энергия»</span>
-        <span>
-            <a class="link-light me-3" href="#about">О клубе</a>
-            <a class="link-light" href="#contacts">Контакты</a>
-        </span>
+        <nav aria-label="Ссылки в подвале" class="d-flex gap-3">
+            <a href="#about">О клубе</a>
+            <a href="#schedule">Расписание</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
     </div>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/animejs@4/dist/bundles/anime.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>
 {% endblock %}
