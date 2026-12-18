@@ -275,6 +275,24 @@
     border: 2px solid var(--orange);
 }
 
+.trainer-photo.has-photo {
+    padding: 0;
+    background: var(--surface-2);
+}
+
+.trainer-photo.has-photo::after {
+    display: none;
+}
+
+.trainer-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
 .trainer-role {
     margin: 0 0 1rem !important;
 }

@@ -174,9 +174,15 @@
             <ul class="trainers">
                 {% for t in trainers %}
                 <li data-reveal>
+                    {% if t.photo %}
+                    <div class="trainer-photo has-photo">
+                        <img src="{{ url_for('static', filename=t.photo) }}" alt="{{ t.name }}" width="900" height="1125" loading="lazy">
+                    </div>
+                    {% else %}
                     <div class="trainer-photo trainer-photo-{{ loop.index0 % 4 }}" role="img" aria-label="Место для фото: {{ t.name }}">
                         <span class="trainer-initials" aria-hidden="true">{{ t.name.split()[0][0] }}{{ t.name.split()[-1][0] }}</span>
                     </div>
+                    {% endif %}
                     <h3>{{ t.name }}</h3>
                     <p class="trainer-role">{{ t.specialty }}</p>
                     <p class="trainer-next">

@@ -76,10 +76,30 @@ def inject_cabinet_url():
 
 
 TRAINERS = [
-    {"name": "Анна Крылова", "specialty": "Йога и стретчинг"},
-    {"name": "Дмитрий Орлов", "specialty": "Силовые тренировки"},
-    {"name": "Мария Ким", "specialty": "Пилатес и функциональный тренинг"},
-    {"name": "Тимур Саидов", "specialty": "Кардио и кроссфит"},
+    {
+        "name": "Анна Крылова",
+        "specialty": "Йога и стретчинг",
+        "photo": "img/trainers/anna.jpg",
+        "credit": {"name": "madison lavern", "url": "https://unsplash.com/@yogagenapp"},
+    },
+    {
+        "name": "Дмитрий Орлов",
+        "specialty": "Силовые тренировки",
+        "photo": "img/trainers/dmitriy.jpg",
+        "credit": {"name": "Omid Armin", "url": "https://unsplash.com/@itsomidarmin"},
+    },
+    {
+        "name": "Мария Ким",
+        "specialty": "Пилатес и функциональный тренинг",
+        "photo": "img/trainers/maria.jpg",
+        "credit": {"name": "Margaret Young", "url": "https://unsplash.com/@wildsoulmagsyogi"},
+    },
+    {
+        "name": "Тимур Саидов",
+        "specialty": "Кардио и кроссфит",
+        "photo": "img/trainers/timur.jpg",
+        "credit": {"name": "Samuel Girven", "url": "https://unsplash.com/@samuelgirven"},
+    },
 ]
 
 
