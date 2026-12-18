@@ -1,8 +1,8 @@
 {% extends "admin/base_admin.html" %}
 {% block title %}Правка занятия{% endblock %}
 {% block admin_content %}
-<p class="mb-2"><a href="{{ url_for('admin.class_journal', class_id=item.id) }}">← Журнал занятия</a></p>
-<h1 class="h3 mb-4">Правка занятия</h1>
+<p class="mb-2"><a class="back-link" href="{{ url_for('admin.class_journal', class_id=item.id) }}">← Журнал занятия</a></p>
+<h1 class="page-title mb-4">Правка занятия</h1>
 <form method="post" novalidate>
     {% include "admin/_class_fields.html" %}
     <button class="btn btn-primary mt-3" type="submit">Сохранить</button>

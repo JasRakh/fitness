@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="auth">
+    <aside class="auth-side">
+        <a class="brand" href="{{ url_for('landing') }}">Энергия</a>
+        <p class="auth-side-text">{% block side_text %}Занятия по расписанию. Запись онлайн.{% endblock %}</p>
+    </aside>
+    <section class="auth-panel">
+        <div class="auth-card">
+            <a class="back-link mb-2" href="{{ url_for('landing') }}">← На главную</a>
+            {% block auth_body %}{% endblock %}
+        </div>
+    </section>
+</main>
+<script>
+    document.querySelectorAll("form[data-busy]").forEach(function (form) {
+        form.addEventListener("submit", function () {
+            var button = form.querySelector("button[type=submit]");
+            if (button) {
+                button.disabled = true;
+                button.textContent = button.dataset.busy;
+            }
+        });
+    });
+    document.querySelectorAll("[data-toggle-password]").forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+            var input = document.getElementById(toggle.dataset.togglePassword);
+            var show = input.type === "password";
+            input.type = show ? "text" : "password";
+            toggle.textContent = show ? "Скрыть" : "Показать";
+            toggle.setAttribute("aria-pressed", show ? "true" : "false");
+        });
+    });
+</script>
+{% endblock %}

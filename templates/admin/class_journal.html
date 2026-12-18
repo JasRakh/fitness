@@ -2,10 +2,10 @@
 {% from "_macros.html" import booking_badge %}
 {% block title %}{{ item.title }}{% endblock %}
 {% block admin_content %}
-<p class="mb-2"><a href="{{ url_for('admin.classes') }}">← Расписание</a></p>
+<p class="mb-2"><a class="back-link" href="{{ url_for('admin.classes') }}">← Расписание</a></p>
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
     <div>
-        <h1 class="h3 mb-1">{{ item.title }}</h1>
+        <h1 class="page-title mb-1">{{ item.title }}</h1>
         <div class="text-muted">
             {{ item.datetime|dmyhm }} · {{ item.hall }} · {{ item.trainer }} · записано {{ booked }} из {{ item.capacity }}
         </div>
@@ -13,7 +13,7 @@
     <a class="btn btn-outline-primary" href="{{ url_for('admin.class_edit', class_id=item.id) }}">Изменить / перенести</a>
 </div>
 
-<h2 class="h5">Журнал</h2>
+<h2 class="section-heading">Журнал</h2>
 {% if bookings %}
 <div class="table-responsive">
     <table class="table align-middle">

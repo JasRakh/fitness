@@ -2,10 +2,10 @@
 {% from "_macros.html" import membership_badge, booking_badge %}
 {% block title %}{{ client.full_name }}{% endblock %}
 {% block admin_content %}
-<p class="mb-2"><a href="{{ url_for('admin.clients') }}">← Клиенты</a></p>
+<p class="mb-2"><a class="back-link" href="{{ url_for('admin.clients') }}">← Клиенты</a></p>
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
     <div>
-        <h1 class="h3 mb-1">
+        <h1 class="page-title mb-1">
             {{ client.full_name }}
             {% if client.archived %}<span class="badge text-bg-secondary">архив</span>{% endif %}
         </h1>
@@ -21,7 +21,7 @@
 </div>
 
 <div class="d-flex justify-content-between align-items-center mb-2">
-    <h2 class="h5 mb-0">Абонементы</h2>
+    <h2 class="section-heading mb-0">Абонементы</h2>
     <a class="btn btn-primary btn-sm" href="{{ url_for('admin.membership_new', user=client.id) }}">Продать абонемент</a>
 </div>
 {% if memberships %}
@@ -49,7 +49,7 @@
 <p class="text-muted mb-4">Абонементов нет.</p>
 {% endif %}
 
-<h2 class="h5">История посещений</h2>
+<h2 class="section-heading">История посещений</h2>
 {% if history %}
 <div class="table-responsive">
     <table class="table align-middle">

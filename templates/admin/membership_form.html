@@ -2,8 +2,8 @@
 {% block title %}{% if membership %}Правка абонемента{% else %}Продажа абонемента{% endif %}{% endblock %}
 {% block admin_content %}
 <div style="max-width: 480px;">
-    <p class="mb-2"><a href="{{ url_for('admin.client_detail', client_id=client.id) }}">← {{ client.full_name }}</a></p>
-    <h1 class="h3 mb-4">{% if membership %}Правка абонемента «{{ membership.type }}»{% else %}Продажа абонемента{% endif %}</h1>
+    <p class="mb-2"><a class="back-link" href="{{ url_for('admin.client_detail', client_id=client.id) }}">← {{ client.full_name }}</a></p>
+    <h1 class="page-title mb-4">{% if membership %}Правка абонемента «{{ membership.type }}»{% else %}Продажа абонемента{% endif %}</h1>
     <form method="post" novalidate>
         {% if membership %}
         <div class="row g-3 mb-3">

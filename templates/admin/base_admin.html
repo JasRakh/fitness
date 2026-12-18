@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-<nav class="navbar navbar-expand navbar-dark bg-dark">
+<nav class="app-nav navbar navbar-expand navbar-dark" aria-label="Админ-панель">
     <div class="container">
-        <a class="navbar-brand" href="{{ url_for('landing') }}">Энергия · Админ</a>
+        <a class="navbar-brand brand" href="{{ url_for('landing') }}">Энергия</a>
         <ul class="navbar-nav me-auto">
             <li class="nav-item">
                 <a class="nav-link {% if not request.endpoint.startswith('admin.class') %}active{% endif %}" href="{{ url_for('admin.clients') }}">Клиенты</a>
@@ -11,10 +11,10 @@
                 <a class="nav-link {% if request.endpoint.startswith('admin.class') %}active{% endif %}" href="{{ url_for('admin.classes') }}">Расписание</a>
             </li>
         </ul>
-        <a class="btn btn-outline-light btn-sm" href="{{ url_for('logout') }}">Выйти</a>
+        <a class="btn-ghost" href="{{ url_for('logout') }}">Выйти</a>
     </div>
 </nav>
-<main class="container py-4">
+<main class="container app-main">
     {% include "_flash.html" %}
     {% block admin_content %}{% endblock %}
 </main>

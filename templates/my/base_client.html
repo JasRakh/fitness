@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
-<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+<nav class="app-nav navbar navbar-expand-md navbar-dark" aria-label="Личный кабинет">
     <div class="container">
-        <a class="navbar-brand" href="{{ url_for('landing') }}">Энергия</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cabinet-nav" aria-controls="cabinet-nav" aria-expanded="false" aria-label="Меню">
+        <a class="navbar-brand brand" href="{{ url_for('landing') }}">Энергия</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cabinet-nav" aria-controls="cabinet-nav" aria-expanded="false" aria-label="Открыть меню">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="cabinet-nav">
@@ -13,11 +13,11 @@
                 <li class="nav-item"><a class="nav-link {% if request.endpoint == 'my.membership' %}active{% endif %}" href="{{ url_for('my.membership') }}">Абонемент</a></li>
                 <li class="nav-item"><a class="nav-link {% if request.endpoint == 'my.profile' %}active{% endif %}" href="{{ url_for('my.profile') }}">Профиль</a></li>
             </ul>
-            <a class="btn btn-outline-light btn-sm" href="{{ url_for('logout') }}">Выйти</a>
+            <div class="py-2 py-md-0"><a class="btn-ghost" href="{{ url_for('logout') }}">Выйти</a></div>
         </div>
     </div>
 </nav>
-<main class="container py-4">
+<main class="container app-main">
     {% include "_flash.html" %}
     {% block my_content %}{% endblock %}
 </main>

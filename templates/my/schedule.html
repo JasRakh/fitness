@@ -2,7 +2,7 @@
 {% from "_macros.html" import booking_badge %}
 {% block title %}Расписание{% endblock %}
 {% block my_content %}
-<h1 class="h3 mb-3">Расписание</h1>
+<h1 class="page-title mb-3">Расписание</h1>
 
 {% if no_active_membership %}
 <div class="alert alert-warning">
@@ -22,10 +22,10 @@
 </div>
 
 {% for day in days %}
-<h2 class="h6 mt-4 text-uppercase text-muted">{{ day.label }}, {{ day.date.strftime('%d.%m') }}</h2>
+<h2 class="day-heading">{{ day.label }}, {{ day.date.strftime('%d.%m') }}</h2>
 {% if day.entries %}
 <div class="table-responsive">
-    <table class="table table-sm align-middle bg-white">
+    <table class="table table-sm align-middle">
         <tbody>
             {% for item in day.entries %}
             {% set c = item.row %}

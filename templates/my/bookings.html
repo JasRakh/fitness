@@ -2,9 +2,9 @@
 {% from "_macros.html" import booking_badge %}
 {% block title %}Мои записи{% endblock %}
 {% block my_content %}
-<h1 class="h3 mb-3">Мои записи</h1>
+<h1 class="page-title mb-3">Мои записи</h1>
 
-<h2 class="h5">Предстоящие</h2>
+<h2 class="section-heading">Предстоящие</h2>
 {% if upcoming %}
 <div class="table-responsive mb-4">
     <table class="table align-middle">
@@ -33,7 +33,7 @@
 <p class="text-muted mb-4">Предстоящих записей нет. <a href="{{ url_for('my.schedule') }}">Выбрать занятие</a></p>
 {% endif %}
 
-<h2 class="h5">Прошедшие и отменённые</h2>
+<h2 class="section-heading">Прошедшие и отменённые</h2>
 {% if past %}
 <div class="table-responsive">
     <table class="table align-middle">
