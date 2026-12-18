@@ -132,11 +132,15 @@ def landing():
     types = conn.execute("SELECT * FROM membership_types ORDER BY price").fetchall()
     conn.close()
     classes = upcoming_classes()
+    trainers = []
+    for trainer in TRAINERS:
+        own = [c for c in classes if c["trainer"] == trainer["name"]]
+        trainers.append({**trainer, "next": own[0] if own else None})
     return render_template(
         "index.html",
         classes=classes,
         schedule_days=group_by_day(classes),
-        trainers=TRAINERS,
+        trainers=trainers,
         membership_types=types,
     )
 

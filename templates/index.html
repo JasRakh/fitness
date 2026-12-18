@@ -174,11 +174,15 @@
             <ul class="trainers">
                 {% for t in trainers %}
                 <li data-reveal>
-                    <div class="trainer-photo" role="img" aria-label="Место для фото: {{ t.name }}">
-                        <span aria-hidden="true">{{ t.name.split()[0][0] }}{{ t.name.split()[-1][0] }}</span>
+                    <div class="trainer-photo trainer-photo-{{ loop.index0 % 4 }}" role="img" aria-label="Место для фото: {{ t.name }}">
+                        <span class="trainer-initials" aria-hidden="true">{{ t.name.split()[0][0] }}{{ t.name.split()[-1][0] }}</span>
                     </div>
                     <h3>{{ t.name }}</h3>
-                    <p>{{ t.specialty }}</p>
+                    <p class="trainer-role">{{ t.specialty }}</p>
+                    <p class="trainer-next">
+                        <span class="trainer-next-label">Ближайшее занятие</span>
+                        {% if t.next %}{{ t.next.title }}, {{ t.next.weekday|lower }} в {{ t.next.time }}{% else %}На этой неделе занятий нет{% endif %}
+                    </p>
                 </li>
                 {% endfor %}
             </ul>
